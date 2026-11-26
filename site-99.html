@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="o99.title">Site de prezentare la 99 lei — Varatech</title>
+  <meta name="description" content="Site de prezentare pe o pagină pentru afacerea ta, la 99 lei. Vezi pe loc cum ar arăta, plătești prin transfer bancar și îl primești pe email în 5 zile lucrătoare.">
+  <link rel="canonical" href="https://varatech.ro/site-99.html">
+  <meta property="og:title" content="Site de prezentare la 99 lei — Varatech">
+  <meta property="og:description" content="Vezi pe loc cum ar arăta site-ul afacerii tale. Îl primești pe email în 5 zile lucrătoare.">
+  <meta property="og:url" content="https://varatech.ro/site-99.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:image" content="https://varatech.ro/imgs/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site99.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="o99">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Varatech</a>
+      <nav class="nav" id="main-nav">
+        <button class="nav-close" id="nav-close" data-i18n-aria="nav.close" aria-label="Închide meniu">✕</button>
+        <a href="index.html#servicii" data-i18n="nav.servicii">Servicii</a>
+        <a href="index.html#proiecte" data-i18n="nav.proiecte">Proiecte</a>
+        <a href="index.html#preturi" data-i18n="nav.preturi">Prețuri</a>
+        <a href="site-99.html" aria-current="page" data-i18n="nav.o99">Site la 99 lei</a>
+        <a href="index.html#despre" data-i18n="nav.despre">Despre</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        <a href="index.html#contact" class="btn primary nav-cta magnetic" data-i18n="nav.cta">Solicită ofertă</a>
+        <div class="lang-switch" role="group" aria-label="Limbă / Language">
+          <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+      <button id="nav-toggle" class="nav-toggle" data-i18n-aria="nav.toggle" aria-label="Meniu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main>
+
+    <section class="o99-intro">
+      <div class="container">
+        <div>
+          <h1 data-i18n-html="o99.h1">Site de prezentare pe o pagină, la <span class="o99-price">99 lei</span>.</h1>
+          <p data-i18n="o99.lead">Alege-ți domeniul și stilul, scrie numele afacerii și vezi pe loc cum ar putea arăta. Site-ul adevărat îl facem noi și ți-l trimitem pe email în 5 zile lucrătoare.</p>
+          <a href="#comanda" class="btn primary magnetic" data-i18n="o99.cta">Începe comanda</a>
+        </div>
+        <dl class="o99-facts">
+          <div><dt data-i18n="o99.fact1b">1 pagină</dt><dd data-i18n="o99.fact1">prezentare, servicii, galerie, contact</dd></div>
+          <div><dt data-i18n="o99.fact2b">5 zile</dt><dd data-i18n="o99.fact2">lucrătoare până la livrare</dd></div>
+          <div><dt data-i18n="o99.fact3b">1 rundă</dt><dd data-i18n="o99.fact3">de modificări inclusă</dd></div>
+          <div><dt data-i18n="o99.fact4b">Fără găzduire</dt><dd data-i18n="o99.fact4">prețurile ți le trimitem la livrare</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="o99-work" id="comanda">
+      <div class="container">
+
+        <div class="o99-device" id="o99-device">
+          <div class="o99-device-tools">
+            <span data-i18n="o99.pv.label">Previzualizare</span>
+            <div class="o99-toggle" role="group" data-i18n-aria="o99.pv.device" aria-label="Dispozitiv">
+              <button type="button" data-dev="desktop" aria-pressed="true" data-i18n="o99.pv.desktop">Calculator</button>
+              <button type="button" data-dev="phone" aria-pressed="false" data-i18n="o99.pv.phone">Telefon</button>
+            </div>
+          </div>
+          <div class="o99-frame">
+            <div class="o99-bar" aria-hidden="true"><i></i><i></i><i></i><div class="o99-url" id="pv-url">afacerea-ta.ro</div></div>
+            <div class="o99-screen" id="o99-screen" tabindex="0" data-i18n-aria="o99.pv.label" aria-label="Previzualizare">
+              <div class="s" id="o99-site" data-style="modern" lang="ro">
+                <nav class="s-nav"><span class="s-logo" data-bind="name"></span><span class="s-links"><span>Servicii</span><span>Galerie</span><span>Contact</span></span><span class="s-btn" data-bind="cta"></span></nav>
+                <div class="s-hero">
+                  <div class="s-text">
+                    <div><p class="s-h1" data-bind="title"></p></div>
+                    <div>
+                      <p data-bind="tag"></p>
+                      <div class="s-ctas"><span class="s-btn" data-bind="cta"></span><span class="s-btn alt">Vezi serviciile</span></div>
+                    </div>
+                    <div class="s-rating"><b aria-hidden="true">★★★★★</b> 4,9 din <span data-bind="reviews"></span> de recenzii Google</div>
+                  </div>
+                  <div class="s-media"><img id="img-hero" alt=""></div>
+                </div>
+                <div class="s-sec">
+                  <p class="s-h2" data-bind="servicesTitle"></p>
+                  <div class="s-services" id="o99-services"></div>
+                </div>
+                <div class="s-gallery"><div class="g"><img id="img-g1" alt="" loading="lazy"></div><div class="g"><img id="img-g2" alt="" loading="lazy"></div><div class="g"><img id="img-g3" alt="" loading="lazy"></div></div>
+                <div class="s-quote"><blockquote data-bind="quote"></blockquote><cite data-bind="author"></cite></div>
+                <div class="s-contact">
+                  <div class="s-info">
+                    <div><span>Adresă</span><b>Str. Republicii 12, Oradea</b></div>
+                    <div><span>Telefon</span><b data-bind="phone"></b></div>
+                    <div><span>Program</span><b data-bind="hours"></b></div>
+                  </div>
+                  <div class="s-cta-box"><p class="s-h3" data-bind="closing"></p><span class="s-btn" data-bind="cta"></span></div>
+                </div>
+                <div class="s-foot">© <span data-bind="year"></span> <span data-bind="name"></span></div>
+              </div>
+            </div>
+          </div>
+          <p class="o99-pv-note" data-i18n="o99.pv.note">Schiță orientativă cu poze de exemplu. Site-ul livrat îl lucrăm noi, cu pozele și textele tale.</p>
+        </div>
+
+        <div class="o99-wizard-wrap">
+          <form class="o99-wizard" id="o99-form" novalidate>
+            <ol class="o99-progress" aria-hidden="true">
+              <li class="on" data-i18n="o99.s1">Afacerea</li>
+              <li data-i18n="o99.s2">Aspect</li>
+              <li data-i18n="o99.s3">Factura</li>
+              <li data-i18n="o99.s4">Plata</li>
+            </ol>
+
+            <!-- Honeypot: hidden from people, bots fill it -->
+            <div class="o99-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <fieldset class="o99-step on">
+              <legend data-i18n="o99.s1.h">Despre afacerea ta</legend>
+              <div class="o99-row"><span class="o99-lbl" id="ind-lbl" data-i18n="o99.f.industry">Domeniul</span><div class="o99-chips" id="o99-industries" role="group" aria-labelledby="ind-lbl"></div></div>
+              <div class="o99-row"><label for="o99-biz" data-i18n="o99.f.biz">Numele afacerii</label><input id="o99-biz" name="business" autocomplete="organization" required maxlength="80"></div>
+              <div class="o99-row"><label for="o99-what" data-i18n="o99.f.what">Cu ce te ocupi, într-o propoziție</label><input id="o99-what" name="what" required maxlength="140"></div>
+              <div class="o99-row"><label for="o99-tagline" data-i18n="o99.f.tagline">Ce ar trebui să știe un client nou despre tine? (opțional)</label><textarea id="o99-tagline" name="tagline" rows="2" maxlength="300"></textarea></div>
+              <div class="o99-nav-btns"><button type="button" class="o99-see-pv" data-i18n="o99.seePreview">Vezi cum arată</button><button class="btn primary" type="button" data-go="1" data-i18n="o99.next">Continuă</button></div>
+            </fieldset>
+
+            <fieldset class="o99-step">
+              <legend data-i18n="o99.s2.h">Cum să arate</legend>
+              <p class="o99-step-p" data-i18n="o99.s2.p">Alege ce ți se potrivește. Nu e bătut în cuie, discutăm la livrare.</p>
+              <div class="o99-row"><span class="o99-lbl" id="style-lbl" data-i18n="o99.f.style">Stilul</span>
+                <div class="o99-styles" role="group" aria-labelledby="style-lbl">
+                  <button type="button" data-style="modern" aria-pressed="true"><b class="ff-modern">Aa</b><span data-i18n="o99.style.modern">Modern</span></button>
+                  <button type="button" data-style="elegant" aria-pressed="false"><b class="ff-elegant">Aa</b><span data-i18n="o99.style.elegant">Elegant</span></button>
+                  <button type="button" data-style="bold" aria-pressed="false"><b class="ff-bold">AA</b><span data-i18n="o99.style.bold">Îndrăzneț</span></button>
+                </div>
+              </div>
+              <div class="o99-row"><span class="o99-lbl" id="color-lbl" data-i18n="o99.f.color">Culoarea principală</span><div class="o99-swatches" id="o99-swatches" role="group" aria-labelledby="color-lbl"></div></div>
+              <div class="o99-row"><label for="o99-goal" data-i18n="o99.f.goal">Ce vrei să obții cu site-ul?</label><textarea id="o99-goal" name="goal" rows="2" required maxlength="600" placeholder="Să mă găsească oamenii pe Google și să mă sune" data-i18n-placeholder="o99.f.goalPh"></textarea></div>
+              <div class="o99-row"><label for="o99-links" data-i18n="o99.f.links">Facebook, Instagram sau site-uri care îți plac (opțional)</label><input id="o99-links" name="links" maxlength="300" placeholder="facebook.com/afacereamea"></div>
+              <div class="o99-nav-btns"><button class="btn o99-ghost" type="button" data-go="0" data-i18n="o99.back">Înapoi</button><button class="btn primary" type="button" data-go="2" data-i18n="o99.next">Continuă</button></div>
+            </fieldset>
+
+            <fieldset class="o99-step">
+              <legend data-i18n="o99.s3.h">Datele pentru factură</legend>
+              <div class="o99-seg" role="group" aria-label="Tip client">
+                <button type="button" data-type="pf" aria-pressed="true" data-i18n="o99.f.pf">Persoană fizică</button>
+                <button type="button" data-type="pj" aria-pressed="false" data-i18n="o99.f.pj">Firmă</button>
+              </div>
+              <div class="o99-row" data-for="pf"><label for="o99-name" data-i18n="o99.f.name">Nume și prenume</label><input id="o99-name" name="name" autocomplete="name" required maxlength="100"></div>
+              <div class="o99-row" data-for="pj" hidden><label for="o99-company" data-i18n="o99.f.company">Denumirea firmei</label><input id="o99-company" name="company" autocomplete="organization" maxlength="120"></div>
+              <div class="o99-row" data-for="pj" hidden><label for="o99-cui" data-i18n="o99.f.cui">CUI</label><input id="o99-cui" name="cui" inputmode="text" maxlength="14" placeholder="RO12345678"></div>
+              <div class="o99-row" data-for="pj" hidden><label for="o99-contact" data-i18n="o99.f.contact">Persoana de contact</label><input id="o99-contact" name="contactName" autocomplete="name" maxlength="100"></div>
+              <div class="o99-row"><label for="o99-address" data-i18n="o99.f.address">Adresa de facturare</label><input id="o99-address" name="address" autocomplete="street-address" required maxlength="200" placeholder="Str. Republicii 12, Oradea, Bihor"></div>
+              <div class="o99-row"><label for="o99-email" data-i18n="o99.f.email">Email</label><input id="o99-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+              <div class="o99-row"><label for="o99-phone" data-i18n="o99.f.phone">Telefon</label><input id="o99-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="[\d\s+\-\(\)\.]{9,20}" placeholder="07xx xxx xxx"></div>
+              <div class="o99-nav-btns"><button class="btn o99-ghost" type="button" data-go="1" data-i18n="o99.back">Înapoi</button><button class="btn primary" type="button" data-go="3" data-i18n="o99.next">Continuă</button></div>
+            </fieldset>
+
+            <fieldset class="o99-step">
+              <legend data-i18n="o99.s4.h">Plata</legend>
+              <p class="o99-step-p" data-i18n="o99.s4.p">Fă transferul din aplicația băncii cu datele de mai jos, apoi încarcă dovada plății.</p>
+              <dl class="o99-pay">
+                <dt data-i18n="o99.pay.to">Beneficiar</dt><dd><b>APAR ROCOM SRL</b></dd>
+                <dt data-i18n="o99.pay.iban">IBAN</dt><dd><b id="o99-iban"></b><button type="button" class="o99-copy" data-copy="o99-iban" data-i18n="o99.copy">Copiază</button></dd>
+                <dt data-i18n="o99.pay.bank">Banca</dt><dd><b id="o99-bank"></b></dd>
+                <dt data-i18n="o99.pay.amount">Sumă</dt><dd><b>99,00 RON</b></dd>
+                <dt data-i18n="o99.pay.ref">Detalii plată</dt><dd><b class="o99-code" id="o99-code"></b><button type="button" class="o99-copy" data-copy="o99-code" data-i18n="o99.copy">Copiază</button></dd>
+              </dl>
+              <p class="o99-small" data-i18n="o99.pay.refNote">Scrie codul exact așa la detaliile plății. Așa știm că plata e a ta.</p>
+              <div class="o99-row">
+                <span class="o99-lbl" data-i18n="o99.f.proof">Dovada plății</span>
+                <label class="o99-drop" id="o99-drop">
+                  <input type="file" id="o99-file" accept=".jpg,.jpeg,.png,.webp,.heic,.pdf,image/jpeg,image/png,image/webp,image/heic,application/pdf">
+                  <span class="o99-drop-empty" data-i18n-html="o99.drop">Alege fișierul sau trage-l aici<br>JPG, PNG sau PDF, până la 5 MB</span>
+                  <span class="o99-drop-file" hidden><img id="o99-thumb" alt=""><span id="o99-fname"></span></span>
+                </label>
+              </div>
+              <label class="o99-check"><input type="checkbox" id="o99-terms" required> <span data-i18n-html="o99.f.terms">Am citit <a href="#termeni">termenii ofertei</a> și <a href="privacy.html">politica de confidențialitate</a>.</span></label>
+              <label class="o99-check"><input type="checkbox" id="o99-withdraw" required> <span data-i18n="o99.f.withdraw">Vreau să începeți lucrul imediat și înțeleg că, după ce site-ul e livrat, pierd dreptul de retragere de 14 zile.</span></label>
+              <p class="o99-error" id="o99-error" role="alert" hidden></p>
+              <div class="o99-nav-btns"><button class="btn o99-ghost" type="button" data-go="2" data-i18n="o99.back">Înapoi</button><button class="btn primary" type="submit" id="o99-submit" data-i18n="o99.submit">Trimite comanda</button></div>
+            </fieldset>
+          </form>
+
+          <div class="o99-done" id="o99-done" hidden tabindex="-1">
+            <h2 data-i18n="o99.ok.h">Comanda e trimisă</h2>
+            <p data-i18n="o99.ok.p">Am primit datele și dovada plății. Verificăm plata și îți scriem pe email în maximum 24 de ore. Codul comenzii tale:</p>
+            <p class="o99-done-code" id="o99-done-code"></p>
+            <p class="o99-small" data-i18n="o99.ok.p2">Ți-am trimis și un email de confirmare. Dacă nu-l vezi, uită-te în Spam.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="o99-scope">
+      <div class="container">
+        <div>
+          <h2 data-i18n="o99.inc.h">Ce e inclus</h2>
+          <ul class="o99-list">
+            <li data-i18n="o99.inc1">O pagină: prezentare, servicii, galerie, recenzii, contact</li>
+            <li data-i18n="o99.inc2">Arată bine pe telefon, tabletă și calculator</li>
+            <li data-i18n="o99.inc3">Textele le scriem noi din răspunsurile tale</li>
+            <li data-i18n="o99.inc4">O rundă de modificări</li>
+            <li data-i18n="o99.inc5">Link de previzualizare, capturi de ecran și o prezentare PDF, pe email</li>
+          </ul>
+        </div>
+        <div class="o99-out">
+          <h2 data-i18n="o99.exc.h">Ce nu e inclus</h2>
+          <ul class="o99-list">
+            <li data-i18n="o99.exc1">Domeniul și găzduirea. Dacă vrei site-ul online, îți trimitem prețurile la livrare.</li>
+            <li data-i18n="o99.exc2">Magazin online, rezervări, conturi de utilizator</li>
+            <li data-i18n="o99.exc3">Plata cu cardul. Momentan doar transfer bancar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="o99-faq">
+      <div class="container">
+        <h2 data-i18n="o99.faq.h">Întrebări</h2>
+        <details><summary data-i18n="o99.q1">Primesc factură?</summary><p data-i18n="o99.a1">Da, pe email, după ce vedem plata în cont.</p></details>
+        <details><summary data-i18n="o99.q2">Cât durează până apare plata?</summary><p data-i18n="o99.a2">Între bănci diferite, de obicei câteva ore în zilele lucrătoare. Cele 5 zile se numără de când vedem plata.</p></details>
+        <details><summary data-i18n="o99.q3">Ce fac cu site-ul după ce îl primesc?</summary><p data-i18n="o99.a3">Îl vezi pe linkul de previzualizare. Dacă vrei să-l pui online, pe domeniul tău, îți trimitem prețurile de găzduire.</p></details>
+        <details><summary data-i18n="o99.q4">Dacă nu-mi place prima variantă?</summary><p data-i18n="o99.a4">Ai inclusă o rundă de modificări. Ne spui ce schimbăm și refacem.</p></details>
+        <details><summary data-i18n="o99.q5">Pot renunța după ce am plătit?</summary><p data-i18n="o99.a5">Da, cât timp nu am început lucrul, și îți dăm banii înapoi integral. După ce site-ul e livrat nu mai poți renunța, pentru că serviciul a fost prestat.</p></details>
+      </div>
+    </section>
+
+    <section class="o99-terms" id="termeni">
+      <div class="container">
+        <h2>Termenii ofertei</h2>
+        <ol>
+          <li><b>Prestator:</b> APAR ROCOM SRL (Varatech), CUI RO52015780, Nr. Reg. Com. J2025044753006, Oradea, Bihor. Contact: <a href="mailto:contact.varatech@gmail.com">contact.varatech@gmail.com</a>.</li>
+          <li><b>Serviciul:</b> realizarea unui site de prezentare pe o singură pagină, pe baza informațiilor trimise prin formular. Livrarea se face pe email: link de previzualizare, capturi de ecran și o prezentare PDF.</li>
+          <li><b>Preț și plată:</b> 99 lei, TVA inclus, plătiți prin transfer bancar în contul de mai sus, cu codul comenzii la detaliile plății. Factura se trimite pe email după confirmarea plății.</li>
+          <li><b>Termen:</b> 5 zile lucrătoare de la data la care plata apare în cont.</li>
+          <li><b>Modificări:</b> este inclusă o rundă de modificări, cerută în 14 zile de la livrare. Modificările mai mari decât oferta (pagini noi, funcții noi) se ofertează separat.</li>
+          <li><b>Nu sunt incluse:</b> domeniul, găzduirea, magazinul online, sistemele de rezervări și orice alt serviciu nemenționat aici. Prețurile pentru găzduire se trimit odată cu livrarea, iar achiziția lor este opțională.</li>
+          <li><b>Dreptul de retragere:</b> consumatorii au, în general, 14 zile pentru a se retrage dintr-un contract la distanță. Prin bifa din formular ceri începerea lucrului înainte de expirarea acestui termen și iei la cunoștință că, după prestarea completă a serviciului (livrarea site-ului), pierzi dreptul de retragere (OUG 34/2014, art. 16 lit. a). Dacă renunți înainte să începem lucrul, îți returnăm integral suma.</li>
+          <li><b>Datele personale:</b> sunt folosite doar pentru realizarea comenzii și pentru facturare, conform <a href="privacy.html">politicii de confidențialitate</a>.</li>
+          <li><b>Reclamații:</b> ne poți scrie oricând pe email. Ai și posibilitatea de a te adresa <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC</a> sau platformei <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">SOL</a>.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Varatech</strong>
+          <p data-i18n="footer.brandP">Soluții IT complete pentru IMM-uri din România — web, marketing digital, securitate și automatizări.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="contact.label">Contact</h3>
+          <a href="mailto:contact.varatech@gmail.com">contact.varatech@gmail.com</a>
+          <span data-i18n="footer.location">Oradea, Bihor, România</span>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.legalH4">Legal</h3>
+          <a href="#termeni" data-i18n="o99.terms.link">Termenii ofertei</a>
+          <a href="privacy.html" data-i18n="footer.privacy">Politică de Confidențialitate</a>
+          <a href="cookies.html" data-i18n="footer.cookiePolicy">Politică Cookie</a>
+          <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC</a>
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">SOL / ODR</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p><strong>APAR ROCOM SRL</strong> — CUI: RO52015780 | Nr. Reg. Com.: J2025044753006 | Sediu social: Oradea, Bihor, România</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-muted">© <span id="year"></span> <span data-i18n="footer.rights">Varatech — Toate drepturile rezervate</span></p>
+        <div class="footer-links-legal">
+          <a href="privacy.html" data-i18n="footer.confidentialitate">Confidențialitate</a>
+          <a href="cookies.html" data-i18n="footer.cookieuri">Cookie-uri</a>
+          <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" data-i18n-aria="cookie.ariaLabel" aria-label="Consimțământ cookie-uri">
+    <p data-i18n-html="cookie.text">Folosim cookie-uri esențiale pentru funcționarea site-ului. <a href="cookies.html">Politică Cookie</a></p>
+    <div class="cookie-actions">
+      <button class="btn-cookie-reject" id="cookie-reject" data-i18n="cookie.reject">Refuz</button>
+      <button class="btn-cookie-accept" id="cookie-accept" data-i18n="cookie.accept">Accept</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="interactions.js"></script>
+  <script src="main.js"></script>
+  <script src="site99.js"></script>
+</body>
+</html>
