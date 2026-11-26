@@ -53,8 +53,6 @@
 .s-rating{font-size:.75rem;margin-top:1.2rem;opacity:.85}
 .s-rating b{color:#fbbf24;letter-spacing:.1em}
 .s-media{overflow:hidden}
-.s-media img{animation:s-kb 14s ease-in-out infinite alternate}
-@keyframes s-kb{to{transform:scale(1.08)}}
 .s-sec{padding:2.75rem 1.75rem}
 .s-h2{font-size:1.6rem;letter-spacing:-.02em;font-weight:var(--s-hw);margin-bottom:1.25rem;line-height:1.15}
 .s-services{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
@@ -233,6 +231,6 @@
   .o99-styles b{font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .s-media img,.s.fade{animation:none}
+  .s.fade{animation:none}
   .o99-frame{transition:none}
 }
