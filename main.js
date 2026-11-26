@@ -71,28 +71,7 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   })();
 
-  // Service cards expansion
   var t = window.VT_I18N ? window.VT_I18N.t : function(key){ return key; };
-  document.querySelectorAll('.details-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var card = this.closest('.card');
-      var isExpanded = card.classList.contains('expanded');
-      var btnText = this.querySelector('.btn-text');
-
-      if(isExpanded){
-        card.classList.remove('expanded');
-        if(btnText) btnText.textContent = t('common.details');
-      } else {
-        document.querySelectorAll('.card.expanded').forEach(function(c){
-          c.classList.remove('expanded');
-          var ct = c.querySelector('.btn-text');
-          if(ct) ct.textContent = t('common.details');
-        });
-        card.classList.add('expanded');
-        if(btnText) btnText.textContent = t('common.hide');
-      }
-    });
-  });
 
   // Formular contact — extindere câmpuri opționale
   var formMoreBtn = document.querySelector('.form-more-btn');

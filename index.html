@@ -19,12 +19,12 @@
   <meta name="twitter:title" content="Varatech — Soluții IT pentru afaceri">
   <meta name="twitter:description" content="Digitalizăm afacerea ta — rapid, eficient, local.">
   <meta name="twitter:image" content="https://varatech.ro/imgs/og-image.png">
+  <meta name="theme-color" content="#0b1222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="dns-prefetch" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
   <header class="site-header">
     <div class="container header-inner">
@@ -57,7 +57,7 @@
         <a href="#servicii" data-i18n="nav.servicii">Servicii</a>
         <a href="#proiecte" data-i18n="nav.proiecte">Proiecte</a>
         <a href="#preturi" data-i18n="nav.preturi">Prețuri</a>
-        <a href="site-99.html" data-i18n="nav.o99">Site la 99 lei</a>
+        <a href="site-99.html" class="nav-o99" data-i18n="nav.o99">Site la 99 lei</a>
         <a href="#despre" data-i18n="nav.despre">Despre</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a href="#contact" class="btn primary nav-cta magnetic" data-i18n="nav.cta">Solicită ofertă</a>
@@ -76,245 +76,101 @@
 
   <main>
 
-    <section class="hero">
-      <div class="container hero-inner">
-        <h1 data-i18n="hero.h1">Un site profesional, gata în 10 zile — de la 1.490&nbsp;RON.</h1>
-        <p data-i18n="hero.p">De la website-uri și aplicații web, la marketing digital, securitate și automatizări — soluții IT complete pentru IMM-uri din România.</p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn primary magnetic" data-i18n="hero.cta1">Vreau un preț pentru site-ul meu</a>
-          <a href="#servicii" class="btn outline magnetic" data-i18n="hero.cta2">Vezi ce putem face pentru afacerea ta</a>
-        </div>
-        <p class="hero-micro" data-i18n="hero.micro">Fără obligații. Răspuns în maximum 24h.</p>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div class="container stats-grid">
-        <div class="stat">
-          <span class="stat-num">3+</span>
-          <span class="stat-label" data-i18n="stats.label1">Ani de experiență</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num stat-num-warm">0</span>
-          <span class="stat-label" data-i18n="stats.label2">Intermediari — colaborare directă</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">24h</span>
-          <span class="stat-label" data-i18n="stats.label3">Timp de răspuns</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="servicii" class="services">
+    <section class="h-hero">
       <div class="container">
-        <span class="section-label reveal" data-i18n="services.label">Ce oferim</span>
-        <h2 class="reveal" data-i18n="services.h2">Servicii complete pentru afacerea ta</h2>
-        <p class="lead reveal" data-i18n="services.lead">Fiecare afacere e unică. Ne adaptăm la nevoile tale cu soluții testate și eficiente.</p>
-        <div class="services-grid">
+        <h1>
+          <span class="line"><span data-i18n="hero.h1a">Un site profesional,</span></span>
+          <span class="line"><span data-i18n="hero.h1b">gata în 10 zile.</span></span>
+        </h1>
+        <p class="h-lead" data-i18n="hero.p">Website-uri, aplicații web, marketing digital și IT pentru afaceri din România. Vorbești direct cu cine îți face site-ul.</p>
+        <div class="h-ctas">
+          <a href="#contact" class="btn primary" data-i18n="hero.cta1">Vreau un preț pentru site-ul meu</a>
+          <a href="#servicii" class="btn line" data-i18n="hero.cta2">Vezi ce putem face</a>
+        </div>
+        <div class="h-facts">
+          <div><b>3+</b><span data-i18n="stats.label1">ani de experiență</span></div>
+          <div class="warm"><b>0</b><span data-i18n="stats.label2">intermediari</span></div>
+          <div><b>24h</b><span data-i18n="stats.label3">timp de răspuns</span></div>
+        </div>
+        <a class="h-offer" href="site-99.html"><b>99<small>lei</small></b><p data-i18n="hero.offer">Nou: site de prezentare pe o pagină, gata în 5 zile.</p></a>
+      </div>
+    </section>
 
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16,18 22,12 16,6"></polyline><polyline points="8,6 2,12 8,18"></polyline></svg>
-            </div>
-            <h3 data-i18n="service1.title">Creare site & aplicații web</h3>
-            <p data-i18n="service1.desc">Website-uri rapide, atractive și orientate spre rezultate.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service1.details">Proiectăm și dezvoltăm website-uri personalizate și aplicații web pentru vânzări online, rezervări și managementul afacerii. Design modern, optimizat pentru orice dispozitiv.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
-            </div>
-            <h3 data-i18n="service2.title">Sisteme de rezervări</h3>
-            <p data-i18n="service2.desc">Rezervări online automatizate, fără efort din partea ta.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service2.details">Soluții intuitive de programări online, sincronizate cu Google Calendar, cu notificări automate și management complet al clienților.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-            </div>
-            <h3 data-i18n="service3.title">Optimizare SEO & UX</h3>
-            <p data-i18n="service3.desc">Fii găsit. Fii ales.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service3.details">Creștem vizibilitatea site-ului tău în căutările locale, optimizăm experiența utilizatorilor și îmbunătățim rata de conversie.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6"></path></svg>
-            </div>
-            <h3 data-i18n="service4.title">Promovare Google Ads & Social</h3>
-            <p data-i18n="service4.desc">Campanii care aduc clienți, nu doar click-uri.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service4.details">Campanii eficiente pe Google și rețele sociale, orientate spre clienți locali, cu rezultate clare și măsurabile.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z"></path>
-                <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11.01Z"></path>
-                <path d="m6.6 4.99 3.38 4.2"></path>
-                <path d="m11.86 3.38 3.38 4.2"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="service5.title">Servicii foto & video</h3>
-            <p data-i18n="service5.desc">Conținut vizual care face diferența.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service5.details">Fotografii de produs, video-uri promoționale și sesiuni foto pentru social media — conținut profesional care prezintă afacerea ta la cel mai înalt nivel.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </div>
-            <h3 data-i18n="service6.title">Suport IT & Configurații PC</h3>
-            <p data-i18n="service6.desc">IT fără bătăi de cap.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service6.details">Administrare rețele, configurare PC-uri, backup-uri sigure și intervenții rapide on-site sau remote, pentru continuitatea afacerii tale.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
-            </div>
-            <h3 data-i18n="service7.title">Meniuri digitale cu QR</h3>
-            <p data-i18n="service7.desc">Meniuri moderne, fără costuri de printare.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service7.details">Meniuri interactive pentru restaurante și cafenele, actualizabile instant, accesibile printr-un simplu cod QR. Fără hârtie, fără costuri suplimentare.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
-            </div>
-            <h3 data-i18n="service8.title">Instalare CCTV & Rețele</h3>
-            <p data-i18n="service8.desc">Securitate și conectivitate pentru afacerea ta.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service8.details">Instalăm sisteme de supraveghere video, rețele cablate și wireless, cu monitorizare 24/7 și securitate avansată.</p></div>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon-wrap">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9,22 9,12 15,12 15,22"></polyline></svg>
-            </div>
-            <h3 data-i18n="service9.title">Smart Home & Multimedia</h3>
-            <p data-i18n="service9.desc">Spații inteligente, experiențe premium.</p>
-            <button class="details-btn"><span class="btn-text" data-i18n="common.details">Detalii</span> <span class="btn-icon">▾</span></button>
-            <div class="details">
-              <div class="details-inner"><p data-i18n="service9.details">Automatizări smart home și sisteme multimedia profesionale pentru locuințe și spații comerciale — confort, eficiență și o imagine modernă.</p></div>
-            </div>
-          </article>
-
+    <section id="servicii" class="h-story">
+      <div class="container">
+        <div class="h-story-head">
+          <h2 data-i18n="services.h2">Ce putem face pentru afacerea ta</h2>
+          <p data-i18n="services.lead">Derulează. Fiecare serviciu, în acțiune.</p>
+        </div>
+        <div class="h-story-grid">
+          <ol class="h-steps" id="steps">
+            <li data-k="web"><h3 data-i18n="service1.title">Creare site & aplicații web</h3><p data-i18n="service1.details">Proiectăm și dezvoltăm website-uri personalizate și aplicații web pentru vânzări online, rezervări și managementul afacerii. Design modern, optimizat pentru orice dispozitiv.</p></li>
+            <li data-k="cal"><h3 data-i18n="service2.title">Sisteme de rezervări</h3><p data-i18n="service2.details">Soluții intuitive de programări online, sincronizate cu Google Calendar, cu notificări automate și management complet al clienților.</p></li>
+            <li data-k="seo"><h3 data-i18n="service3.title">Optimizare SEO & UX</h3><p data-i18n="service3.details">Creștem vizibilitatea site-ului tău în căutările locale, optimizăm experiența utilizatorilor și îmbunătățim rata de conversie.</p></li>
+            <li data-k="ads"><h3 data-i18n="service4.title">Promovare Google Ads & Social</h3><p data-i18n="service4.details">Campanii eficiente pe Google și rețele sociale, orientate spre clienți locali, cu rezultate clare și măsurabile.</p></li>
+            <li data-k="photo"><h3 data-i18n="service5.title">Servicii foto & video</h3><p data-i18n="service5.details">Fotografii de produs, video-uri promoționale și sesiuni foto pentru social media — conținut profesional care prezintă afacerea ta la cel mai înalt nivel.</p></li>
+            <li data-k="it"><h3 data-i18n="service6.title">Suport IT & Configurații PC</h3><p data-i18n="service6.details">Administrare rețele, configurare PC-uri, backup-uri sigure și intervenții rapide on-site sau remote, pentru continuitatea afacerii tale.</p></li>
+            <li data-k="qr"><h3 data-i18n="service7.title">Meniuri digitale cu QR</h3><p data-i18n="service7.details">Meniuri interactive pentru restaurante și cafenele, actualizabile instant, accesibile printr-un simplu cod QR. Fără hârtie, fără costuri suplimentare.</p></li>
+            <li data-k="cctv"><h3 data-i18n="service8.title">Instalare CCTV & Rețele</h3><p data-i18n="service8.details">Instalăm sisteme de supraveghere video, rețele cablate și wireless, cu monitorizare 24/7 și securitate avansată.</p></li>
+            <li data-k="home"><h3 data-i18n="service9.title">Smart Home & Multimedia</h3><p data-i18n="service9.details">Automatizări smart home și sisteme multimedia profesionale pentru locuințe și spații comerciale — confort, eficiență și o imagine modernă.</p></li>
+          </ol>
+          <div class="h-stage-wrap"><div class="h-stage" id="stage"><div class="h-stage-prog" id="stage-prog"></div></div></div>
         </div>
       </div>
     </section>
 
-    <section id="proiecte" class="portfolio">
+    <section id="proiecte" class="h-case">
       <div class="container">
-        <span class="section-label reveal" data-i18n="portfolio.label">Portofoliu</span>
-        <h2 class="reveal" data-i18n="portfolio.h2">Un proiect real, live acum</h2>
-        <div class="portfolio-showcase">
-          <div class="portfolio-images reveal">
-            <img src="imgs/portfolio/honeytransylvania-hero.jpg" data-i18n-alt="portfolio.imgAlt1" alt="Pagina principală honeytransylvania.ro" loading="lazy">
-            <img src="imgs/portfolio/honeytransylvania-galerie.jpg" data-i18n-alt="portfolio.imgAlt2" alt="Galeria foto de pe honeytransylvania.ro" loading="lazy">
+        <figure><img src="imgs/portfolio/honeytransylvania-hero.jpg" data-i18n-alt="portfolio.imgAlt1" alt="Pagina principală honeytransylvania.ro" loading="lazy"></figure>
+        <div>
+          <h2 data-i18n="portfolio.h2">Un proiect real, live acum</h2>
+          <span class="domain">honeytransylvania.ro</span>
+          <p data-i18n="portfolio.desc">Site de prezentare pentru un apicultor din Munții Apuseni — design premium, poveste de brand, galerie foto și formular de contact. Live, funcțional, 100% verificabil.</p>
+          <a href="https://honeytransylvania.ro/" target="_blank" rel="noopener" class="btn line" data-i18n="portfolio.cta">Vezi site-ul live</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preturi" class="h-prices">
+      <div class="container">
+        <h2 data-i18n="pricing.h2">Cât costă, de la ce sumă pornim</h2>
+        <p class="h-lead-s" data-i18n="pricing.lead">Oferta finală depinde de complexitate — dar știi de la ce nivel pornești, nu ghicești.</p>
+        <div class="h-rail">
+          <div class="hot">
+            <div class="amt"><span data-i18n="price0.amount">99</span><small data-i18n="price0.unit">lei</small></div>
+            <h3 data-i18n="price0.name">Site pe o pagină</h3>
+            <p data-i18n="price0.desc">Din șablon, pe domeniul tău de activitate. Livrat pe email în 5 zile.</p>
+            <a href="site-99.html" data-i18n="pricing.order">Comandă acum</a>
           </div>
-          <div class="portfolio-info reveal">
-            <h3>honeytransylvania.ro</h3>
-            <p data-i18n="portfolio.desc">Site de prezentare pentru un apicultor din Munții Apuseni — design premium, poveste de brand, galerie foto și formular de contact. Live, funcțional, 100% verificabil.</p>
-            <a href="https://honeytransylvania.ro/" target="_blank" rel="noopener" class="btn primary magnetic" data-i18n="portfolio.cta">Vezi site-ul live →</a>
+          <div>
+            <div class="amt"><span data-i18n="price1.amount">1.490</span><small data-i18n="price1.unit">RON</small></div>
+            <h3 data-i18n="price1.name">Website de prezentare</h3>
+            <ul><li data-i18n="price1.f1">1–4 pagini, design unic cu animații, făcut de la zero</li><li data-i18n="price1.f2">Formular de contact inclus</li><li data-i18n="price1.f3">Livrare în 7–10 zile</li></ul>
+            <a href="#contact" data-i18n="pricing.cta">Cere ofertă</a>
+          </div>
+          <div>
+            <div class="amt"><span data-i18n="price2.amount">2.990</span><small data-i18n="price2.unit">RON</small></div>
+            <h3 data-i18n="price2.name">Site + rezervări sau vânzare online</h3>
+            <ul><li data-i18n="price2.f1">Integrare rezervări/Google Calendar sau magazin simplu</li><li data-i18n="price2.f2">SEO de bază + Google Business Profile</li><li data-i18n="price2.f3">Livrare în 2–3 săptămâni</li></ul>
+            <a href="#contact" data-i18n="pricing.cta">Cere ofertă</a>
+          </div>
+          <div>
+            <div class="amt"><span data-i18n="price3.amount">149</span><small data-i18n="price3.unit">RON / lună</small></div>
+            <h3 data-i18n="price3.name">Mentenanță & suport</h3>
+            <ul><li data-i18n="price3.f1">Găzduire, backup, actualizări</li><li data-i18n="price3.f2">Modificări mici incluse</li><li data-i18n="price3.f3">Suport prioritar &lt;24h</li></ul>
+            <a href="#contact" data-i18n="pricing.cta">Cere ofertă</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="preturi" class="pricing">
+    <section class="h-end">
       <div class="container">
-        <span class="section-label reveal" data-i18n="pricing.label">Prețuri orientative</span>
-        <h2 class="reveal" data-i18n="pricing.h2">Cât costă, de la ce sumă pornim</h2>
-        <p class="lead reveal" data-i18n="pricing.lead">Oferta finală depinde de complexitate — dar știi de la ce nivel pornești, nu ghicești.</p>
-        <a class="offer-teaser reveal" href="site-99.html">
-          <span class="offer-teaser-price">99<small>lei</small></span>
-          <span class="offer-teaser-text">
-            <strong data-i18n="teaser.h">Nou: site de prezentare pe o pagină, la 99 lei</strong>
-            <span data-i18n="teaser.p">Alegi domeniul și stilul, vezi pe loc cum ar arăta și îl primești pe email în 5 zile lucrătoare.</span>
-          </span>
-          <span class="btn primary offer-teaser-cta" data-i18n="teaser.cta">Vezi oferta</span>
-        </a>
-        <div class="price-grid">
-
-          <article class="price-card reveal">
-            <p class="price-tier" data-i18n="price1.tier">Pachet 1</p>
-            <h3 class="price-name" data-i18n="price1.name">Website de prezentare</h3>
-            <p class="price-value"><span data-i18n="price1.amount">1.490 RON</span> <span data-i18n="pricing.onetime">/ o singură dată</span></p>
-            <ul class="price-features">
-              <li data-i18n="price1.f1">1–4 pagini, design unic cu animații, făcut de la zero</li>
-              <li data-i18n="price1.f2">Formular de contact inclus</li>
-              <li data-i18n="price1.f3">Livrare în 7–10 zile</li>
-            </ul>
-          </article>
-
-          <article class="price-card reveal">
-            <p class="price-tier" data-i18n="price2.tier">Pachet 2</p>
-            <h3 class="price-name" data-i18n="price2.name">Site + rezervări sau vânzare online</h3>
-            <p class="price-value"><span data-i18n="price2.amount">2.990 RON</span> <span data-i18n="pricing.onetime">/ o singură dată</span></p>
-            <ul class="price-features">
-              <li data-i18n="price2.f1">Integrare rezervări/Google Calendar sau magazin simplu</li>
-              <li data-i18n="price2.f2">SEO de bază + Google Business Profile</li>
-              <li data-i18n="price2.f3">Livrare în 2–3 săptămâni</li>
-            </ul>
-          </article>
-
-          <article class="price-card reveal">
-            <p class="price-tier" data-i18n="price3.tier">Pachet 3</p>
-            <h3 class="price-name" data-i18n="price3.name">Mentenanță &amp; suport</h3>
-            <p class="price-value"><span data-i18n="price3.amount">149 RON</span> <span data-i18n="price3.period">/ lună</span></p>
-            <ul class="price-features">
-              <li data-i18n="price3.f1">Găzduire, backup, actualizări</li>
-              <li data-i18n="price3.f2">Modificări mici incluse</li>
-              <li data-i18n="price3.f3">Suport prioritar &lt;24h</li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="despre" class="about">
-      <div class="container">
-        <div class="about-inner">
-          <div class="about-image reveal">
-            <img
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
-              alt="Dezvoltare web și aplicații personalizate"
-              data-i18n-alt="about.imgAlt"
-              loading="lazy"
-            >
-          </div>
-          <div class="about-content reveal">
-            <span class="section-label" data-i18n="about.label">Despre noi</span>
+        <div>
+          <div id="despre">
             <h2 data-i18n="about.h2">Cine suntem</h2>
             <p data-i18n="about.p">Vorbești direct cu cine îți construiește site-ul, fără intermediari. Suntem alături de tine la orice întrebare, de la prima discuție și până după ce site-ul e live. Lucrăm din Oradea, cu proiecte reale la activ și îți spunem mereu clar ce se poate face, ca să nu pierzi timpul cu promisiuni goale.</p>
-            <ul class="feature-list">
+            <ul class="h-checks">
               <li data-i18n="about.f1">Experiență locală</li>
               <li data-i18n="about.f2">Soluții personalizate pentru fiecare proiect</li>
               <li data-i18n="about.f3">Suport tehnic continuu după livrare</li>
@@ -322,22 +178,14 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="contact-inner">
-          <div class="contact-info reveal">
-            <span class="section-label" data-i18n="contact.label">Contact</span>
-            <h2 data-i18n="contact.h2">Hai să vorbim</h2>
-            <p class="lead" data-i18n="contact.lead">O consultanță gratuită poate fi primul pas. Scrie-ne și îți răspundem în cel mult 24 de ore.</p>
-            <div class="contact-details">
-              <a href="mailto:contact.varatech@gmail.com">✉️ contact.varatech@gmail.com</a>
-              <span data-i18n="contact.location">📍 Oradea, Bihor, România</span>
-            </div>
+        <div id="contact">
+          <h2 data-i18n="contact.h2">Hai să vorbim</h2>
+          <p data-i18n="contact.lead">O consultanță gratuită poate fi primul pas. Scrie-ne și îți răspundem în cel mult 24 de ore.</p>
+          <div class="contact-details">
+            <a href="mailto:contact.varatech@gmail.com">✉️ contact.varatech@gmail.com</a>
+            <span data-i18n="contact.location">📍 Oradea, Bihor, România</span>
           </div>
-          <div class="contact-form-wrap reveal">
+          <div class="contact-form-wrap" style="margin-top:2rem">
             <form id="contact-form" class="contact-form">
               <div class="form-row">
                 <label for="name" data-i18n="form.name">Nume</label>
@@ -436,5 +284,6 @@
   <script src="i18n.js"></script>
   <script src="interactions.js"></script>
   <script src="main.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
