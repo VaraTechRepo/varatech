@@ -173,7 +173,7 @@ h2{font-size:2.1rem;font-weight:800;letter-spacing:-0.025em;line-height:1.2;marg
 }
 .price-name{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.6rem}
 .price-value{font-size:1.5rem;font-weight:800;color:var(--accent-1);letter-spacing:-0.02em;margin-bottom:1.1rem}
-.price-value span{font-size:0.55em;font-weight:500;color:var(--muted)}
+.price-value span + span{font-size:0.55em;font-weight:500;color:var(--muted)}
 .price-features{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
 .price-features li{
   padding-left:1.4rem;position:relative;font-size:0.875rem;color:var(--muted);line-height:1.5;
