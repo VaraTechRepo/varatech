@@ -184,9 +184,33 @@
         device.classList.toggle('phone', b.dataset.dev === 'phone');
       });
     });
-    document.querySelectorAll('.o99-see-pv').forEach(function (b) {
-      b.addEventListener('click', function () { device.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
-    });
+    // ── Full-screen preview (phones): the in-page preview doesn't scroll, tapping it opens the whole site.
+    // The phone's Back button closes it (history entry) instead of leaving the page.
+    var phoneMq = window.matchMedia('(max-width:980px)'), screen = $('o99-screen'), opener = null;
+    function isFull() { return device.classList.contains('full'); }
+    function openFull() {
+      if (isFull() || !phoneMq.matches) return;
+      opener = document.activeElement;
+      device.classList.add('full');
+      document.documentElement.style.overflow = 'hidden';
+      try { history.pushState({ o99pv: 1 }, ''); } catch (e) {}
+      $('o99-full-close').focus({ preventScroll: true });
+    }
+    function closeFull(fromHistory) {
+      if (!isFull()) return;
+      device.classList.remove('full');
+      document.documentElement.style.overflow = '';
+      screen.scrollTop = 0;
+      if (!fromHistory && history.state && history.state.o99pv) history.back();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+    $('o99-full-open').addEventListener('click', openFull);
+    $('o99-full-close').addEventListener('click', function () { closeFull(false); });
+    screen.addEventListener('click', function () { if (!isFull()) openFull(); });
+    window.addEventListener('popstate', function () { closeFull(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFull(false); });
+    if (phoneMq.addEventListener) phoneMq.addEventListener('change', function () { if (!phoneMq.matches) closeFull(false); });
+    document.querySelectorAll('.o99-see-pv').forEach(function (b) { b.addEventListener('click', openFull); });
 
     window.addEventListener('load', function () {
       Object.keys(P).forEach(function (k) { P[k].img.forEach(function (id, i) { new Image().src = img(id, IMG_W[i]); }); });

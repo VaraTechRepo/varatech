@@ -7,6 +7,11 @@
 .o99-intro h1{font-size:2.9rem;line-height:1.1;letter-spacing:-.035em;font-weight:700;max-width:16ch}
 .o99-price{white-space:nowrap}
 .o99-intro p{color:var(--muted);margin:1rem 0 1.75rem;max-width:46ch}
+/* Breathing glow: fixed shadow, only opacity animates (see the note on o99-breathe in home.css) */
+.o99-intro .btn.primary{position:relative}
+.o99-intro .btn.primary::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;will-change:opacity;
+  box-shadow:0 0 26px 2px rgba(37,99,235,.55);animation:o99-breathe-blue 2.4s ease-in-out infinite alternate}
+@keyframes o99-breathe-blue{from{opacity:.3}to{opacity:1}}
 .o99-facts{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2rem;font-size:.9rem}
 .o99-facts dt{font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
 .o99-facts dd{color:var(--muted)}
@@ -214,12 +219,31 @@
 .o99-terms b{color:var(--text)}
 .o99-terms a{color:var(--accent-1)}
 
+/* Full-screen preview: phones only. In the page the preview can't be scrolled (the finger scrolls the page);
+   tapping it opens the whole site full screen, with one big way back. */
+.o99-full-open,.o99-full-close{display:none}
 @media (max-width:980px){
   .o99-intro .container,.o99-work > .container,.o99-scope .container{grid-template-columns:1fr;gap:2rem}
+  .o99-wizard-wrap{order:-1}
   .o99-device{position:static}
   .o99-device-tools .o99-toggle{display:none}
-  .o99-screen{height:520px}
-  .o99-see-pv{display:inline-block}
+  .o99-frame{position:relative}
+  .o99-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:130px;z-index:2;pointer-events:none;
+    background:linear-gradient(rgba(15,23,42,0),rgba(15,23,42,.6))}
+  .o99-screen{height:420px;overflow:hidden;overscroll-behavior:auto;cursor:pointer}
+  .o99-full-open{display:block;position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:3;white-space:nowrap;
+    border:0;border-radius:999px;background:#fff;color:var(--text);font:700 .95rem 'Inter',sans-serif;padding:.85rem 1.4rem;cursor:pointer;
+    box-shadow:0 10px 30px -8px rgba(15,23,42,.6)}
+  .o99-full-open::before{content:'⤢  '}
+  .o99-see-pv{display:inline-block;align-self:flex-start;border:1.5px solid var(--accent-1);border-radius:999px;padding:.55rem 1rem}
+
+  .o99-device.full{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column}
+  .o99-device.full .o99-device-tools,.o99-device.full .o99-pv-note,.o99-device.full .o99-full-open,.o99-device.full .o99-frame::after{display:none}
+  .o99-device.full .o99-frame{flex:1;min-height:0;width:100%;max-width:none;margin:0;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none}
+  .o99-device.full .o99-screen{flex:1;height:auto;overflow-y:auto;overscroll-behavior:contain;cursor:auto}
+  .o99-device.full .o99-full-close{display:block;width:100%;border:0;background:var(--accent-1);color:#fff;text-align:left;cursor:pointer;
+    font:700 1rem 'Inter',sans-serif;padding:1rem 1.25rem;padding-top:max(1rem,env(safe-area-inset-top))}
+  .o99-full-close::before{content:'←  '}
 }
 @media (max-width:880px){
   .o99-intro{padding:2.75rem 0 2.5rem}
@@ -233,4 +257,5 @@
 @media (prefers-reduced-motion:reduce){
   .s.fade{animation:none}
   .o99-frame{transition:none}
+  .o99-intro .btn.primary::before{animation:none;opacity:.7}
 }

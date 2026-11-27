@@ -16,13 +16,25 @@
 .home .site-header.solid{background:rgba(11,18,34,.95);border-bottom-color:var(--line-dark)}
 .home .logo{color:#fff}
 .home .nav-toggle span{background:#fff}
-.home .nav>a.nav-o99{color:var(--accent-warm)}
+.home .nav>a.nav-o99{color:var(--accent-warm);font-weight:700;text-shadow:0 0 14px rgba(249,115,22,.55)}
 @media (min-width:881px){
   .home .nav>a{color:#cbd5e1}
   .home .nav>a:hover{color:#fff}
-  .home .nav>a.nav-o99{color:var(--accent-warm)}
+  .home .nav>a.nav-o99{color:#fdba74;padding:.38rem .85rem;margin:-.38rem 0;border-radius:999px;border:1px solid rgba(249,115,22,.6);
+    background:rgba(249,115,22,.12);text-shadow:none;position:relative}
+  .home .nav>a.nav-o99:hover{color:#fff;background:rgba(249,115,22,.25)}
+  .home .nav>a.nav-o99::before{content:''}
   .home .lang-sep{color:#334155}
 }
+
+/* ── „99 lei” glow on every link to site-99.html ──
+   A fixed shadow on ::before whose opacity breathes back and forth: opacity is composited (no repaint per frame)
+   and `alternate` has no jump at the loop point. Don't go back to animating box-shadow, it stutters in Firefox. */
+@keyframes o99-breathe{from{opacity:.3}to{opacity:1}}
+.home .nav>a.nav-o99::before,.h-offer::before,.h-buy-btn::before{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;will-change:opacity;
+  box-shadow:0 0 24px 1px rgba(249,115,22,.55);animation:o99-breathe 2.4s ease-in-out infinite alternate}
+.h-offer::before{content:''}
 
 /* ── Hero: big type, pointer spotlight over a grid ── */
 .h-hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;overflow:hidden;padding:7.5rem 0 4rem}
@@ -48,7 +60,8 @@
 .h-facts b{display:block;font:700 2rem/1 var(--font-display);color:#fff;letter-spacing:-.03em}
 .h-facts span{font-size:.85rem;color:var(--ink-mute)}
 .h-facts .warm b{color:var(--accent-warm)}
-.h-offer{display:block;position:absolute;right:1.5rem;bottom:0;width:280px;background:var(--night-2);border:1px solid var(--line-dark);border-radius:16px;
+.h-offer{display:block;position:absolute;right:1.5rem;bottom:0;width:280px;border:1px solid rgba(249,115,22,.55);border-radius:16px;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(249,115,22,.18),transparent 60%),var(--night-2);
   padding:1.2rem 1.3rem;text-decoration:none;opacity:0;animation:h-fade .8s 1s forwards;transition:border-color .2s,transform .2s}
 .h-offer:hover{border-color:var(--accent-warm);transform:translateY(-3px)}
 .h-offer b{font:700 2.4rem/1 var(--font-display);color:var(--accent-warm);letter-spacing:-.04em}
@@ -91,12 +104,36 @@
 .h-prices{padding:6rem 0;border-top:1px solid var(--line-dark)}
 .h-prices h2{font-size:2.8rem;color:#fff;margin-bottom:.6rem}
 .h-prices .h-lead-s{color:var(--ink-mute);margin-bottom:3rem}
-.h-rail{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark)}
+/* 99 lei: the only thing you can buy straight away, so it gets its own band above the quoted packages */
+.h-buy{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;padding:2rem 2.2rem;margin-bottom:3.5rem;border-radius:20px;
+  background:radial-gradient(90% 140% at 0% 0%,rgba(249,115,22,.2),transparent 55%),var(--night-2);border:1px solid rgba(249,115,22,.45)}
+.h-buy-price small{display:block;font:700 .7rem/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdba74;margin-bottom:.6rem}
+.h-buy-price b{display:block;font:700 4.2rem/1 var(--font-display);color:var(--accent-warm);letter-spacing:-.05em;white-space:nowrap}
+.h-buy-price b .u{font:600 1rem 'Inter',sans-serif;color:#fdba74;letter-spacing:0;margin-left:.3rem}
+.h-buy-price h3{color:#fff;font-size:1.05rem;margin-top:.55rem;letter-spacing:-.01em}
+.h-buy-steps{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;counter-reset:st;padding-left:2.2rem;border-left:1px solid var(--line-dark)}
+.h-buy-steps li{counter-increment:st;font-size:.88rem;color:var(--ink-mute);line-height:1.5}
+.h-buy-steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-bottom:.7rem;
+  font:700 .85rem var(--font-display);color:var(--accent-warm);border:1.5px solid rgba(249,115,22,.55)}
+.h-buy-steps b{display:block;color:#fff;font-weight:600;margin-bottom:.15rem}
+.h-buy-cta{text-align:center}
+.h-buy-btn{display:inline-block;padding:1.05rem 1.8rem;border-radius:12px;background:var(--accent-warm);color:var(--night);font-weight:800;font-size:1.05rem;
+  text-decoration:none;white-space:nowrap;position:relative;transition:background .2s,transform .2s}
+.h-buy-btn::before{content:''}
+.h-buy-btn::after{content:' →'}
+.h-buy-btn:hover{background:#fb923c;transform:translateY(-2px)}
+.h-buy-cta p{font-size:.76rem;color:var(--ink-mute);margin-top:.65rem}
+@media (max-width:1180px) and (min-width:981px){
+  .h-buy{grid-template-columns:1fr auto;grid-template-areas:'price cta' 'steps steps';row-gap:1.6rem}
+  .h-buy-price{grid-area:price}.h-buy-cta{grid-area:cta}
+  .h-buy-steps{grid-area:steps;border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:1.4rem}
+}
+.h-rail-h{font:700 .72rem 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:1.6rem}
+
+.h-rail{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark)}
 .h-rail>div{padding:2rem 1.5rem 0 0;position:relative;display:flex;flex-direction:column}
 .h-rail>div::before{content:'';position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid #475569}
-.h-rail .hot::before{background:var(--accent-warm);border-color:var(--accent-warm);box-shadow:0 0 0 6px rgba(249,115,22,.2)}
 .h-rail .amt{font:700 3rem/1 var(--font-display);color:#fff;letter-spacing:-.04em}
-.h-rail .hot .amt{color:var(--accent-warm)}
 .h-rail .amt small{font:500 .85rem 'Inter',sans-serif;color:var(--ink-mute);letter-spacing:0;margin-left:.3rem}
 .h-rail h3{font-size:1.05rem;color:#fff;margin:.9rem 0 .5rem;letter-spacing:-.01em;line-height:1.3}
 .h-rail p,.h-rail li{font-size:.88rem;color:var(--ink-mute);line-height:1.55}
@@ -104,7 +141,6 @@
 .h-rail li{padding-left:1rem;position:relative}
 .h-rail li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:#475569}
 .h-rail a{display:inline-block;margin-top:auto;padding-top:1.1rem;font-weight:600;font-size:.9rem;color:#93c5fd;text-decoration:none}
-.h-rail .hot a{color:var(--accent-warm)}
 .h-rail a:hover{text-decoration:underline}
 
 /* ── About + contact: light block for contrast ── */
@@ -251,7 +287,10 @@
   .h-steps h3{font-size:1.6rem}
   .h-case .container,.h-end .container{grid-template-columns:1fr;gap:2.5rem}
   .h-rail{grid-template-columns:1fr 1fr;row-gap:2.5rem}
-  .h-offer{position:static;display:flex;align-items:center;gap:1rem;width:auto;margin-top:2.5rem;padding:1rem 1.2rem}
+  .h-buy{grid-template-columns:1fr;gap:1.6rem;padding:1.6rem}
+  .h-buy-steps{border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:1.4rem}
+  .h-buy-cta{text-align:left}
+  .h-offer{position:relative;right:auto;bottom:auto;display:flex;align-items:center;gap:1rem;width:auto;margin-top:2.5rem;padding:1rem 1.2rem}
   .h-offer p{margin:0;flex:1}
   .h-offer::after{content:'→';color:var(--accent-warm);font-size:1.3rem}
 }
@@ -260,12 +299,18 @@
   .h-facts{gap:1.5rem}
   .h-story-head h2,.h-prices h2,.h-case h2,.h-end h2{font-size:2.1rem}
   .h-rail{grid-template-columns:1fr}
+  .h-buy-steps{grid-template-columns:1fr;gap:1rem}
+  .h-buy-steps li{position:relative;padding-left:2.9rem;min-height:30px}
+  .h-buy-steps li::before{position:absolute;left:0;top:0;margin:0}
+  .h-buy-btn{display:block;text-align:center}
+  .h-buy-cta p{text-align:center}
   .contact-form-wrap{padding:1.5rem}
   .h-end{padding:3.5rem 0}
 }
 @media (prefers-reduced-motion:reduce){
   .h-hero h1 .line span{animation:none;translate:none}
   .h-lead,.h-ctas,.h-facts,.h-offer{animation:none;opacity:1}
+  .home .nav>a.nav-o99::before,.h-offer::before,.h-buy-btn::before{animation:none;opacity:.7}
   .h-hero::after,.h-stage .slot,.h-steps li{transition:none}
   .demo *,.demo *::before,.demo *::after{animation-duration:.01s !important;animation-delay:0s !important;transition-duration:.01s !important;transition-delay:0s !important}
 }
