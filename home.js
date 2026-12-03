@@ -28,7 +28,11 @@
     },
     seo: function () { return '<i class="d-row d-r1"><b>1</b><span></span></i><i class="d-row d-r2"><b>2</b><span></span></i><i class="d-row d-you"><b>★</b>' + i18n('demo.yoursite', 'afacerea-ta.ro') + '</i>'; },
     ads: function () { return '<div class="d-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div><i class="d-kpi"><b data-count="38" data-prefix="+">0</b><small>' + i18n('demo.calls', 'apeluri din reclame') + '</small></i>'; },
-    photo: function () { return '<img src="imgs/portfolio/honeytransylvania-galerie.jpg" alt=""><i class="d-vf"></i><i class="d-flash"></i><i class="d-tag">' + i18n('demo.shoot', 'Ședință foto de produs') + '</i>'; },
+    photo: function () {
+      return '<i class="d-set"></i><i class="d-stand"></i><i class="d-soft"></i><i class="d-beam"></i><i class="d-cast"></i>' +
+        '<i class="d-bottle"><i class="d-bl"></i><i class="d-hl"></i></i><i class="d-box"></i>' +
+        '<i class="d-hud"><span><b>' + i18n('demo.shoot', 'Ședință foto de produs') + '</b>ISO 100 · f/8</span><span class="d-shut"></span></i><i class="d-flash"></i>';
+    },
     it: function () {
       return '<i class="d-line d-l1">' + i18n('demo.backup', 'Backup server') + ' <em>OK</em></i><i class="d-line d-l2">' + i18n('demo.av', 'Antivirus actualizat') + ' <em>OK</em></i>' +
         '<i class="d-line d-l3">' + i18n('demo.wifi', 'Rețea Wi-Fi') + ' <em>OK</em></i><i class="d-prog"></i><i class="d-ok">' + i18n('demo.allok', '✓ Totul funcționează') + '</i>';
