@@ -11,14 +11,20 @@
   <meta property="og:url" content="https://varatech.ro/site-99.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ro_RO">
-  <meta property="og:image" content="https://varatech.ro/imgs/og-image.png">
+  <meta property="og:image" content="https://varatech.ro/imgs/og-site-99.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Etichetă de preț: site de prezentare pe o pagină, 99 lei, TVA inclus">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://varatech.ro/imgs/og-site-99.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="site99.css">
+  <!-- Archivo only draws the 99 lei price tag: `text=` subsets it to these glyphs -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&text=0123456789,&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="site99.css?v=20261207">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -32,7 +38,7 @@
         <a href="index.html#servicii" data-i18n="nav.servicii">Servicii</a>
         <a href="index.html#proiecte" data-i18n="nav.proiecte">Proiecte</a>
         <a href="index.html#preturi" data-i18n="nav.preturi">Prețuri</a>
-        <a href="site-99.html" aria-current="page" data-i18n="nav.o99">Site la 99 lei</a>
+        <a href="site-99.html" class="nav-o99" aria-current="page" data-i18n="nav.o99">Site la 99 lei</a>
         <a href="index.html#despre" data-i18n="nav.despre">Despre</a>
         <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
         <a href="index.html#contact" class="btn primary nav-cta magnetic" data-i18n="nav.cta">Solicită ofertă</a>
@@ -54,9 +60,15 @@
     <section class="o99-intro">
       <div class="container">
         <div>
-          <h1 data-i18n-html="o99.h1">Site de prezentare pe o pagină, la <span class="o99-price">99 lei</span>.</h1>
+          <h1 data-i18n="o99.h1">Site de prezentare pe o pagină, gata în 5 zile.</h1>
           <p data-i18n="o99.lead">Alege-ți domeniul și stilul, scrie numele afacerii și vezi pe loc cum ar putea arăta. Site-ul adevărat îl facem noi și ți-l trimitem pe email în 5 zile lucrătoare.</p>
-          <a href="#comanda" class="btn primary magnetic" data-i18n="o99.cta">Începe comanda</a>
+          <a href="#comanda" class="btn o99-cta magnetic" data-i18n="o99.cta">Începe comanda</a>
+        </div>
+        <div class="o99-hang">
+          <div class="o99-tag">
+            <span class="pr" aria-hidden="true"><span class="int">99</span><span class="dec"><b>,00</b><small>lei</small></span></span><span class="sr">99 lei.</span>
+            <small data-i18n="o99.vat">TVA inclus</small>
+          </div>
         </div>
         <dl class="o99-facts">
           <div><dt data-i18n="o99.fact1b">1 pagină</dt><dd data-i18n="o99.fact1">prezentare, servicii, galerie, contact</dd></div>
@@ -304,7 +316,7 @@
     </div>
   </div>
 
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=20261207"></script>
   <script src="interactions.js"></script>
   <script src="main.js"></script>
   <script src="site99.js"></script>

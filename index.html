@@ -23,8 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css">
+  <!-- Archivo only draws the 99 lei price tags: `text=` subsets it to these glyphs -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&text=0123456789,&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="home.css?v=20261207">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">
@@ -92,7 +94,12 @@
           <div class="warm"><b>0</b><span data-i18n="stats.label2">intermediari</span></div>
           <div><b>24h</b><span data-i18n="stats.label3">timp de răspuns</span></div>
         </div>
-        <a class="h-offer" href="site-99.html"><b>99<small>lei</small></b><p data-i18n="hero.offer">Nou: site de prezentare pe o pagină, gata în 5 zile.</p></a>
+        <a class="h-offer" href="site-99.html">
+          <div class="h-tag">
+            <span class="pr" aria-hidden="true"><span class="int">99</span><span class="dec"><b>,00</b><small>lei</small></span></span><span class="sr">99 lei.</span>
+            <p data-i18n="hero.offer">Nou: site de prezentare pe o pagină, gata în 5 zile.</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -136,18 +143,20 @@
         <h2 data-i18n="pricing.h2">Cât costă, de la ce sumă pornim</h2>
         <p class="h-lead-s" data-i18n="pricing.lead">Oferta finală depinde de complexitate — dar știi de la ce nivel pornești, nu ghicești.</p>
         <div class="h-buy">
-          <div class="h-buy-price">
-            <small data-i18n="price0.badge">Cumperi direct, fără ofertă</small>
-            <b><span data-i18n="price0.amount">99</span><span class="u" data-i18n="price0.unit">lei</span></b>
+          <div class="h-buy-tag">
+            <span class="pr" aria-hidden="true"><span class="int">99</span><span class="dec"><b>,00</b><small>lei</small></span></span><span class="sr">99 lei.</span>
             <h3 data-i18n="price0.name">Site pe o pagină</h3>
           </div>
-          <ol class="h-buy-steps">
-            <li><b data-i18n="price0.s1h">Îl alegi</b><span data-i18n="price0.s1">Domeniul, stilul și culoarea. Vezi pe loc cum arată.</span></li>
-            <li><b data-i18n="price0.s2h">Plătești</b><span data-i18n="price0.s2">99 lei prin transfer bancar. Factura vine pe email.</span></li>
-            <li><b data-i18n="price0.s3h">Îl primești</b><span data-i18n="price0.s3">Pe email, în 5 zile lucrătoare.</span></li>
-          </ol>
+          <div class="h-buy-body">
+            <p class="h-buy-h" data-i18n="price0.badge">Îl cumperi direct, fără ofertă</p>
+            <ol class="h-buy-steps">
+              <li><b data-i18n="price0.s1h">Îl alegi</b><span data-i18n="price0.s1">Domeniul, stilul și culoarea. Vezi pe loc cum arată.</span></li>
+              <li><b data-i18n="price0.s2h">Plătești</b><span data-i18n="price0.s2">99 lei prin transfer bancar. Factura vine pe email.</span></li>
+              <li><b data-i18n="price0.s3h">Îl primești</b><span data-i18n="price0.s3">Pe email, în 5 zile lucrătoare.</span></li>
+            </ol>
+          </div>
           <div class="h-buy-cta">
-            <a href="site-99.html" class="h-buy-btn" data-i18n="pricing.order">Comandă acum</a>
+            <a href="site-99.html" class="h-buy-btn" data-i18n="o99.cta">Începe comanda</a>
             <p data-i18n="price0.micro">Fără cont, fără apeluri.</p>
           </div>
         </div>
@@ -292,7 +301,7 @@
 
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="text/javascript">emailjs.init('06xU3LVx1te-rWvgG')</script>
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=20261207"></script>
   <script src="interactions.js"></script>
   <script src="main.js"></script>
   <script src="home.js"></script>

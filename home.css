@@ -16,25 +16,19 @@
 .home .site-header.solid{background:rgba(11,18,34,.95);border-bottom-color:var(--line-dark)}
 .home .logo{color:#fff}
 .home .nav-toggle span{background:#fff}
-.home .nav>a.nav-o99{color:var(--accent-warm);font-weight:700;text-shadow:0 0 14px rgba(249,115,22,.55)}
 @media (min-width:881px){
   .home .nav>a{color:#cbd5e1}
   .home .nav>a:hover{color:#fff}
-  .home .nav>a.nav-o99{color:#fdba74;padding:.38rem .85rem;margin:-.38rem 0;border-radius:999px;border:1px solid rgba(249,115,22,.6);
-    background:rgba(249,115,22,.12);text-shadow:none;position:relative}
-  .home .nav>a.nav-o99:hover{color:#fff;background:rgba(249,115,22,.25)}
-  .home .nav>a.nav-o99::before{content:''}
   .home .lang-sep{color:#334155}
 }
 
-/* ── „99 lei” glow on every link to site-99.html ──
-   A fixed shadow on ::before whose opacity breathes back and forth: opacity is composited (no repaint per frame)
-   and `alternate` has no jump at the loop point. Don't go back to animating box-shadow, it stutters in Firefox. */
-@keyframes o99-breathe{from{opacity:.3}to{opacity:1}}
-.home .nav>a.nav-o99::before,.h-offer::before,.h-buy-btn::before{
-  position:absolute;inset:0;border-radius:inherit;pointer-events:none;will-change:opacity;
-  box-shadow:0 0 24px 1px rgba(249,115,22,.55);animation:o99-breathe 2.4s ease-in-out infinite alternate}
-.h-offer::before{content:''}
+/* ── „99 lei”: a shelf price tag (base rules for .pr, .sr and .nav-o99 live in styles.css) ──
+   The 99 lei site is the one thing on the site you buy off the shelf, so every link to site-99.html wears a price tag.
+   (Replaced a breathing orange glow in 2026-12; the user found it cheap-looking. Don't bring glow back.)
+   Dark header: night ink and a night hole; .home .nav>a / :hover above would otherwise recolour the tag's text. */
+.home .nav>a.nav-o99,.home .nav>a.nav-o99:hover{color:var(--night)}
+@media (min-width:881px){.home .nav>a.nav-o99::before{background:var(--night)}}
+.h-offer:focus-visible,.h-buy-btn:focus-visible{outline:2px solid #fdba74;outline-offset:3px}
 
 /* ── Hero: big type, pointer spotlight over a grid ── */
 .h-hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;overflow:hidden;padding:7.5rem 0 4rem}
@@ -60,13 +54,20 @@
 .h-facts b{display:block;font:700 2rem/1 var(--font-display);color:#fff;letter-spacing:-.03em}
 .h-facts span{font-size:.85rem;color:var(--ink-mute)}
 .h-facts .warm b{color:var(--accent-warm)}
-.h-offer{display:block;position:absolute;right:1.5rem;bottom:0;width:280px;border:1px solid rgba(249,115,22,.55);border-radius:16px;
-  background:radial-gradient(120% 90% at 0% 0%,rgba(249,115,22,.18),transparent 60%),var(--night-2);
-  padding:1.2rem 1.3rem;text-decoration:none;opacity:0;animation:h-fade .8s 1s forwards;transition:border-color .2s,transform .2s}
-.h-offer:hover{border-color:var(--accent-warm);transform:translateY(-3px)}
-.h-offer b{font:700 2.4rem/1 var(--font-display);color:var(--accent-warm);letter-spacing:-.04em}
-.h-offer b small{font:600 .9rem 'Inter',sans-serif;margin-left:.25rem;color:#fdba74;letter-spacing:0}
-.h-offer p{font-size:.88rem;color:#cbd5e1;margin-top:.4rem}
+/* The tag hangs on a string from the grid and swings once on load (pivot = top of the string).
+   fill-mode backwards, not both: the resting rotate must stay a plain property so :hover can transition it. */
+.h-offer{position:absolute;right:5rem;bottom:0;display:block;text-decoration:none;color:var(--night);
+  transform-origin:50% -96px;rotate:-4deg;transition:rotate .5s cubic-bezier(.3,1.6,.5,1);
+  animation:h-swing 2.4s .9s cubic-bezier(.35,.6,.45,1) backwards}
+.h-offer::before{content:'';position:absolute;left:50%;bottom:100%;width:1px;height:96px;background:linear-gradient(rgba(148,163,184,0),#94a3b8)}
+.h-offer:hover{rotate:0deg}
+.h-tag{position:relative;display:flex;flex-direction:column;align-items:center;width:228px;padding:2.5rem 1.1rem 1.35rem;text-align:center;
+  background:var(--accent-warm);border-radius:0 0 10px 10px;clip-path:polygon(0 24px,50% 0,100% 24px,100% 100%,0 100%);--pr:5rem}
+.h-tag::before{content:'';position:absolute;left:50%;top:13px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--night)}
+.h-tag p{font-size:.86rem;line-height:1.4;font-weight:600;margin-top:.85rem;max-width:24ch;text-wrap:balance}
+@keyframes h-swing{
+  0%{opacity:0;rotate:-18deg}15%{opacity:1}
+  38%{rotate:8deg}58%{rotate:-9deg}76%{rotate:-1deg}90%{rotate:-5.5deg}100%{rotate:-4deg}}
 
 /* ── Services: scroll story with a sticky stage ── */
 .h-story{padding:6rem 0 2rem;border-top:1px solid var(--line-dark)}
@@ -105,28 +106,27 @@
 .h-prices h2{font-size:2.8rem;color:#fff;margin-bottom:.6rem}
 .h-prices .h-lead-s{color:var(--ink-mute);margin-bottom:3rem}
 /* 99 lei: the only thing you can buy straight away, so it gets its own band above the quoted packages */
-.h-buy{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;padding:2rem 2.2rem;margin-bottom:3.5rem;border-radius:20px;
-  background:radial-gradient(90% 140% at 0% 0%,rgba(249,115,22,.2),transparent 55%),var(--night-2);border:1px solid rgba(249,115,22,.45)}
-.h-buy-price small{display:block;font:700 .7rem/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fdba74;margin-bottom:.6rem}
-.h-buy-price b{display:block;font:700 4.2rem/1 var(--font-display);color:var(--accent-warm);letter-spacing:-.05em;white-space:nowrap}
-.h-buy-price b .u{font:600 1rem 'Inter',sans-serif;color:#fdba74;letter-spacing:0;margin-left:.3rem}
-.h-buy-price h3{color:#fff;font-size:1.05rem;margin-top:.55rem;letter-spacing:-.01em}
-.h-buy-steps{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;counter-reset:st;padding-left:2.2rem;border-left:1px solid var(--line-dark)}
-.h-buy-steps li{counter-increment:st;font-size:.88rem;color:var(--ink-mute);line-height:1.5}
-.h-buy-steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-bottom:.7rem;
-  font:700 .85rem var(--font-display);color:var(--accent-warm);border:1.5px solid rgba(249,115,22,.55)}
-.h-buy-steps b{display:block;color:#fff;font-weight:600;margin-bottom:.15rem}
+.h-buy{display:grid;grid-template-columns:auto 1fr auto;gap:2.8rem;align-items:center;margin-bottom:3.5rem;
+  padding:1.9rem 2.2rem 1.9rem 1.9rem;border-radius:20px;background:var(--night-2);border:1px solid var(--line-dark)}
+.h-buy-tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:1.35rem 1.8rem 1.25rem 3.2rem;
+  background:var(--accent-warm);color:var(--night);border-radius:0 12px 12px 0;clip-path:polygon(27px 0,100% 0,100% 100%,27px 100%,0 50%);
+  rotate:-2deg;--pr:6.4rem}
+.h-buy-tag::before{content:'';position:absolute;left:15px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--night-2)}
+.h-buy-tag h3{font:700 .95rem/1.2 'Inter',sans-serif;letter-spacing:0;margin-top:.75rem}
+.h-buy-h{font:700 1.6rem/1.15 var(--font-display);color:#fff;letter-spacing:-.02em;margin-bottom:1.1rem}
+.h-buy-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:st}
+.h-buy-steps li{counter-increment:st;font-size:.88rem;line-height:1.5;color:var(--ink-mute)}
+.h-buy-steps b{display:block;color:#fff;font-weight:600;margin-bottom:.2rem}
+/* on ::before, because i18n rewrites the <b>'s text */
+.h-buy-steps b::before{content:counter(st);margin-right:.45rem;font:900 1.4rem/1 'Archivo',sans-serif;font-stretch:64%;color:#fdba74}
 .h-buy-cta{text-align:center}
-.h-buy-btn{display:inline-block;padding:1.05rem 1.8rem;border-radius:12px;background:var(--accent-warm);color:var(--night);font-weight:800;font-size:1.05rem;
-  text-decoration:none;white-space:nowrap;position:relative;transition:background .2s,transform .2s}
-.h-buy-btn::before{content:''}
-.h-buy-btn::after{content:' →'}
-.h-buy-btn:hover{background:#fb923c;transform:translateY(-2px)}
-.h-buy-cta p{font-size:.76rem;color:var(--ink-mute);margin-top:.65rem}
+.h-buy-btn{display:inline-block;padding:1rem 1.7rem;border-radius:10px;background:#fff;color:var(--night);font-weight:700;font-size:1rem;
+  text-decoration:none;white-space:nowrap;transition:background .2s}
+.h-buy-btn:hover{background:#fdba74}
+.h-buy-cta p{font-size:.78rem;color:var(--ink-mute);margin-top:.65rem}
 @media (max-width:1180px) and (min-width:981px){
-  .h-buy{grid-template-columns:1fr auto;grid-template-areas:'price cta' 'steps steps';row-gap:1.6rem}
-  .h-buy-price{grid-area:price}.h-buy-cta{grid-area:cta}
-  .h-buy-steps{grid-area:steps;border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:1.4rem}
+  .h-buy{grid-template-columns:auto 1fr;grid-template-areas:'tag cta' 'body body';row-gap:2rem}
+  .h-buy-tag{grid-area:tag}.h-buy-cta{grid-area:cta;justify-self:end}.h-buy-body{grid-area:body}
 }
 .h-rail-h{font:700 .72rem 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:1.6rem}
 
@@ -306,21 +306,24 @@
   .h-steps h3{font-size:1.6rem}
   .h-case .container,.h-end .container{grid-template-columns:1fr;gap:2.5rem}
   .h-rail{grid-template-columns:1fr 1fr;row-gap:2.5rem}
-  .h-buy{grid-template-columns:1fr;gap:1.6rem;padding:1.6rem}
-  .h-buy-steps{border-left:0;padding-left:0;border-top:1px solid var(--line-dark);padding-top:1.4rem}
+  .h-buy{grid-template-columns:1fr;gap:1.8rem;padding:1.6rem}
+  .h-buy-tag{justify-self:start}
   .h-buy-cta{text-align:left}
-  .h-offer{position:relative;right:auto;bottom:auto;display:flex;align-items:center;gap:1rem;width:auto;margin-top:2.5rem;padding:1rem 1.2rem}
-  .h-offer p{margin:0;flex:1}
-  .h-offer::after{content:'→';color:var(--accent-warm);font-size:1.3rem}
+  /* in the flow on phones: no string, no swing, the tag lies sideways */
+  .h-offer{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:2.8rem;rotate:-1.5deg;animation:none}
+  .h-offer::before{display:none}
+  .h-tag{flex-direction:row;width:auto;gap:1.1rem;text-align:left;padding:1rem 1.4rem 1rem 2.4rem;
+    border-radius:0 10px 10px 0;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%);--pr:3.4rem}
+  .h-tag::before{left:11px;top:50%;margin:-4.5px 0 0;width:9px;height:9px}
+  .h-tag p{margin:0;max-width:19ch}
 }
 @media (max-width:560px){
   .h-hero{padding-top:6.5rem}
   .h-facts{gap:1.5rem}
   .h-story-head h2,.h-prices h2,.h-case h2,.h-end h2{font-size:2.1rem}
   .h-rail{grid-template-columns:1fr}
+  .h-buy-tag{--pr:5.4rem}
   .h-buy-steps{grid-template-columns:1fr;gap:1rem}
-  .h-buy-steps li{position:relative;padding-left:2.9rem;min-height:30px}
-  .h-buy-steps li::before{position:absolute;left:0;top:0;margin:0}
   .h-buy-btn{display:block;text-align:center}
   .h-buy-cta p{text-align:center}
   .contact-form-wrap{padding:1.5rem}
@@ -328,8 +331,8 @@
 }
 @media (prefers-reduced-motion:reduce){
   .h-hero h1 .line span{animation:none;translate:none}
-  .h-lead,.h-ctas,.h-facts,.h-offer{animation:none;opacity:1}
-  .home .nav>a.nav-o99::before,.h-offer::before,.h-buy-btn::before{animation:none;opacity:.7}
+  .h-lead,.h-ctas,.h-facts{animation:none;opacity:1}
+  .h-offer{animation:none;transition:none}
   .h-hero::after,.h-stage .slot,.h-steps li{transition:none}
   .demo *,.demo *::before,.demo *::after{animation-duration:.01s !important;animation-delay:0s !important;transition-duration:.01s !important;transition-delay:0s !important}
 }

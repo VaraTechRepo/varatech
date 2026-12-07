@@ -63,6 +63,28 @@ img{display:block;max-width:100%}
 .btn.primary{background:var(--accent-1);color:white}
 .btn.primary:hover{background:var(--accent-2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,99,235,0.3)}
 
+/* ── „99 lei” shelf price tag, shared by every page that links to site-99.html ──
+   Price: big Archivo condensed digits with „,00” stacked over „lei” (Archivo is loaded only as a digits subset
+   by pages that show a price, so „lei” is set in Inter). Pages set --pr. */
+.pr{display:flex;align-items:flex-start;font-family:'Archivo','Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;line-height:.8}
+.pr .int{font-size:var(--pr);font-stretch:64%;font-weight:900;letter-spacing:-.01em}
+.pr .dec{display:flex;flex-direction:column;margin-left:.08em;font-stretch:78%;font-weight:800}
+.pr .dec b{font-size:calc(var(--pr)*.36);line-height:.9;font-weight:900}
+.pr .dec small{font:800 calc(var(--pr)*.2)/1.15 'Inter',sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Nav link to site-99.html: a small tag with a pointed end and a punched hole (hole = colour behind the tag) */
+.nav>a.nav-o99{position:relative;color:var(--text);background:var(--accent-warm);font-weight:700;
+  padding:.42rem .85rem .42rem 1.45rem;margin:-.42rem 0;border-radius:0 6px 6px 0;
+  clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);transition:background .2s}
+.nav>a.nav-o99::before{content:'';position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff}
+.nav>a.nav-o99:hover{color:var(--text);background:#fdba74}
+/* clip-path would cut an outline off, so the tag shows focus with fill + underline */
+.nav>a.nav-o99:focus-visible{outline:0;background:#fdba74;text-decoration:underline 2px;text-underline-offset:3px}
+@media (max-width:880px){
+  /* in the drawer: a tag, not a full-width row */
+  .nav>a.nav-o99{display:inline-block;width:auto;margin:.9rem 0;padding:.6rem 1.1rem .6rem 1.7rem;border-bottom:0}
+}
+
 /* ── Scroll reveal ── */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
