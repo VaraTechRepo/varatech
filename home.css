@@ -128,7 +128,7 @@
   .h-buy{grid-template-columns:auto 1fr;grid-template-areas:'tag cta' 'body body';row-gap:2rem}
   .h-buy-tag{grid-area:tag}.h-buy-cta{grid-area:cta;justify-self:end}.h-buy-body{grid-area:body}
 }
-.h-rail-h{font:700 .72rem 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:1.6rem}
+.h-rail-h{font:600 1.15rem/1.3 var(--font-display);letter-spacing:-.01em;color:#fff;margin-bottom:1.6rem}
 
 .h-rail{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark)}
 .h-rail>div{padding:2rem 1.5rem 0 0;position:relative;display:flex;flex-direction:column}
