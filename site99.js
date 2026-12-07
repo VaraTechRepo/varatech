@@ -71,6 +71,26 @@
     return 'VT-' + out;
   }
 
+  // Where the order came from, sent with it and shown in the order email + sheet.
+  // ?from= is on our own links to this page (nav, hero, preturi); utm_source is on links in posts and ads;
+  // otherwise the referring site, "site" for another page of varatech.ro, or "direct".
+  // The first real source is kept until an order is sent, like the order code, so a later direct visit doesn't overwrite it.
+  function orderSource() {
+    var src = '', p;
+    try { p = new URLSearchParams(location.search); src = p.get('from') || p.get('utm_source') || ''; } catch (e) { /* very old browser */ }
+    if (!src && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+        src = host === location.hostname.replace(/^www\./, '') ? 'site' : host;
+      } catch (e) { /* unparsable referrer */ }
+    }
+    src = String(src).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+    var saved = store('o99-src');
+    if (saved) return saved;
+    if (src) store('o99-src', src);
+    return src || 'direct';
+  }
+
   // Romanian CUI checksum (control key 753217532).
   function validCui(raw) {
     var d = String(raw).toUpperCase().replace(/^RO/, '').replace(/\s/g, '');
@@ -94,6 +114,7 @@
     var code = store('o99-code');
     if (!/^VT-[A-Z0-9]{6}$/.test(code || '')) { code = newCode(); store('o99-code', code); }
     $('o99-code').textContent = code;
+    var source = orderSource();
     $('o99-iban').textContent = CONFIG.iban.replace(/(.{4})/g, '$1 ').trim();
     $('o99-iban').dataset.raw = CONFIG.iban;
     $('o99-bank').textContent = CONFIG.bank;
@@ -334,6 +355,7 @@
           links: val('o99-links'),
           consentTerms: $('o99-terms').checked,
           consentWithdrawal: $('o99-withdraw').checked,
+          source: source,
           website: fd.get('website') || '',
           file: { name: st.file.name, type: st.file.type || '', data: b64 }
         };
@@ -345,6 +367,7 @@
       }).then(function (res) {
         if (!res || !res.ok) throw new Error((res && res.error) || 'send failed');
         store('o99-code', null);
+        store('o99-src', null);
         form.hidden = true;
         $('o99-done-code').textContent = code;
         $('o99-done').hidden = false;
