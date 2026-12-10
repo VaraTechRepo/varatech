@@ -17,7 +17,8 @@
   --font-display:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip} /* clip, not hidden: hidden would break the sticky header */
 body{
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   background:var(--bg-1);color:var(--text);
@@ -182,12 +183,14 @@ h2{font-size:2.1rem;font-weight:800;letter-spacing:-0.025em;line-height:1.2;marg
   .nav{
     display:flex;flex-direction:column;align-items:flex-start;
     position:fixed;top:0;right:0;
-    width:min(300px,85vw);height:100vh;
+    width:min(300px,85vw);height:100vh;height:100dvh;
     background:white;padding:5rem 2rem 2rem;
     gap:0;z-index:39;
-    transform:translateX(100%);transition:transform 0.3s ease,box-shadow 0.3s ease;
+    /* hidden when closed: an off-screen fixed drawer let Android pan sideways and show it */
+    transform:translateX(100%);visibility:hidden;
+    transition:transform 0.3s ease,box-shadow 0.3s ease,visibility 0s linear 0.3s;
   }
-  .nav.show{transform:translateX(0);box-shadow:-8px 0 40px rgba(0,0,0,0.15)} /* shadow only when open, else it bleeds in at the right edge */
+  .nav.show{transform:translateX(0);visibility:visible;transition-delay:0s;box-shadow:-8px 0 40px rgba(0,0,0,0.15)} /* shadow only when open, else it bleeds in at the right edge */
   .nav>a{
     display:block;width:100%;
     padding:0.9rem 0;border-bottom:1px solid var(--border);font-size:1rem;
